@@ -1,0 +1,25 @@
+services:
+  vercel-ai:
+    build:
+      context: ./ai-service
+    ports:
+      - "8787:8787"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - VERCEL_AI_URL=http://vercel-ai:8787/chat
+    depends_on:
+      - vercel-ai
+    restart: unless-stopped
+
+

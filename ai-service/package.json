@@ -1,0 +1,17 @@
+{
+  "name": "vercel-ai-llm-service",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "ai": "^5.0.0",
+    "@ai-sdk/openai": "^2.0.0",
+    "dotenv": "^16.4.5",
+    "zod": "^4.1.8"
+  }
+}
+
+
